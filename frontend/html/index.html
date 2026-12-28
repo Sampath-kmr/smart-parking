@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Vehicle Parking | India Smart City</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Top Header with Tricolor Border -->
+  <header>
+    <div class="brand">
+      <h1>🅿️ Smart Vehicle Parking</h1>
+      <span class="badge-india">🇮🇳 Smart Mobility</span>
+    </div>
+    <div class="header-meta">
+      <span id="who"></span>
+      <span id="clock"></span>
+      <button id="logout" hidden>Logout</button>
+    </div>
+  </header>
+
+  <!-- Authentication View -->
+  <main id="login">
+    <section class="stack">
+      <h3>Driver &amp; Admin Login</h3>
+      <input id="le" type="email" placeholder="Email">
+      <input id="lp" type="password" placeholder="Password">
+      <button id="loginBtn">Login</button>
+    </section>
+
+    <section class="stack">
+      <h3>New Driver Registration</h3>
+      <input id="rn" placeholder="Full Name">
+      <input id="re" type="email" placeholder="Email Address">
+      <input id="rph" type="tel" placeholder="Phone Number">
+      <input id="rp" type="password" placeholder="Password (8+ chars)">
+      <button id="regBtn">Register</button>
+    </section>
+  </main>
+
+  <!-- Main Dashboard View -->
+  <main id="app" hidden>
+    <section class="wide">
+      <div id="stats"></div>
+    </section>
+
+    <section class="wide">
+      <h3>Live Parking Slots</h3>
+      <div class="grid" id="slots"></div>
+    </section>
+
+    <section id="bookBox" class="stack">
+      <h3>Book a Slot</h3>
+      <input id="vehicle" placeholder="Vehicle no. e.g. TS09AB1234">
+      <select id="type">
+        <option value="Car">Car</option>
+        <option value="Bike">Bike</option>
+        <option value="SUV">SUV</option>
+      </select>
+      <select id="slot"></select>
+      <button id="bookBtn">Book (Held 30 min)</button>
+    </section>
+
+    <section id="myBox">
+      <h3>My Bookings</h3>
+      <div id="my"></div>
+    </section>
+
+    <section id="scanBox" class="stack">
+      <h3>Gate Scanner</h3>
+      <select id="action">
+        <option value="entry">Entry Gate</option>
+        <option value="exit">Exit Gate</option>
+      </select>
+      <button id="camBtn">Start Camera</button>
+      <div id="reader"></div>
+      <input id="code" placeholder="Or type the booking code">
+      <button id="codeBtn">Verify Code</button>
+    </section>
+
+    <section id="utilBox">
+      <h3>Utilization</h3>
+      <div id="donut"><span id="pct">0%</span></div>
+      <p id="types"></p>
+    </section>
+
+    <section class="wide" id="histBox">
+      <h3>Recent Activity</h3>
+      <table id="hist"></table>
+    </section>
+
+    <section class="wide" id="adminBox">
+      <h3>Admin Panel</h3>
+      <div class="inline-form">
+        <input id="newSlot" placeholder="New slot e.g. B1">
+        <button id="slotBtn">Add Slot</button>
+      </div>
+      <table id="users"></table>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="msg"></div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
